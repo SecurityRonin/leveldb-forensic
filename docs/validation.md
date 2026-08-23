@@ -82,7 +82,8 @@ The decoders are validated two ways (`forensic/tests/decode.rs`):
   real Chrome output; the ground truth is the four documented writes — tier 2
   (real engine output, construction-derived ground truth). Provenance and the
   reproducible mint command are in
-  [`tests/data/README.md`](../tests/data/README.md) (`mint.sh`) and the fleet
+  [`tests/data/README.md`](https://github.com/SecurityRonin/leveldb-forensic/blob/main/tests/data/README.md)
+  (`mint.sh`) and the fleet
   catalog (entry **D13**).
 
 The value/key **format definitions** are taken from
