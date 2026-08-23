@@ -11,7 +11,7 @@ legitimate only where no external oracle exists).
 The reader is validated against an **independent implementation of the writer**:
 the pure-Rust [`rusty-leveldb`](https://crates.io/crates/rusty-leveldb) crate (a
 separate reimplementation of LevelDB, not our code) *writes* real on-disk files,
-and our reader reads them back. The test (`leveldb-core/tests/oracle.rs`) does:
+and our reader reads them back. The test (`core/tests/oracle.rs`) does:
 
 1. Open a disk-backed `rusty-leveldb` database with a tiny `write_buffer_size`
    (256 bytes) so the memtable spills to real L0 `.ldb` SSTables while the
@@ -45,7 +45,7 @@ follow-up.
 
 ## Robustness (tier 3, property tests + fuzz)
 
-`leveldb-core/tests/robustness.rs` feeds truncated footers, wrong magic, lying
+`core/tests/robustness.rs` feeds truncated footers, wrong magic, lying
 varint lengths, oversized lengths, and arbitrary bytes to the public parsers and
 asserts the property *"returns `Err` (or empty), never panics"*. These are
 tier-3 property tests — the value-producing correctness is covered by the oracle
@@ -58,7 +58,7 @@ memory; `fuzz.yml` runs them on a weekly schedule.
 
 ## `leveldb-forensic` — Chrome storage decode (tier 1/2/3)
 
-The decoders are validated two ways (`leveldb-forensic/tests/decode.rs`):
+The decoders are validated two ways (`forensic/tests/decode.rs`):
 
 - **End-to-end through the oracle** — `rusty-leveldb` writes Chrome-shaped
   Local Storage entries (`_origin\x00script_key` data keys with type-prefixed
@@ -75,7 +75,7 @@ The decoders are validated two ways (`leveldb-forensic/tests/decode.rs`):
   (150.0.7871.187, headless) was driven to a page running four known
   `localStorage.setItem` writes; its `Local Storage/leveldb` directory is
   committed at `tests/data/chromium-local-storage/leveldb`.
-  `leveldb-forensic/tests/real_chromium_local_storage.rs` decodes the directory
+  `forensic/tests/real_chromium_local_storage.rs` decodes the directory
   with `decode_local_storage` and asserts each write with its origin, value, and
   Chromium-chosen encoding (Latin-1 for the ASCII values, UTF-16-LE for the
   non-Latin-1 `unicode` value), plus the origin `META:` record. The bytes are
@@ -93,7 +93,7 @@ profile" gap for Local Storage.
 
 - **Differential against `ccl_chromium_reader` (tier 1)** — the two prior bullets
   grade our decode against ground truth *we* documented (construction-derived,
-  tier 2). `leveldb-forensic/tests/differential_ccl.rs` closes the tier-1 gap: it
+  tier 2). `forensic/tests/differential_ccl.rs` closes the tier-1 gap: it
   runs the **independent third-party** Python reader
   [`cclgroupltd/ccl_chromium_reader`](https://github.com/cclgroupltd/ccl_chromium_reader)
   over the *same* on-disk bytes and reconciles the two decoders' *live* views —
@@ -119,7 +119,7 @@ profile" gap for Local Storage.
       cargo test -p leveldb-forensic --test differential_ccl
   ```
 
-  The bundled driver `leveldb-forensic/tests/ccl_oracle.py` invokes the oracle
+  The bundled driver `forensic/tests/ccl_oracle.py` invokes the oracle
   and emits its live records for the Rust side to reconcile. Reconciled clean
   against the committed real-Chromium fixture: the four documented writes
   (`case_id`, `greeting`, `count`, `unicode`) and the origin

@@ -25,7 +25,7 @@ fuzz target per parsed structure.
    and `expect_used = deny`, plus `correctness`/`suspicious = deny`; tests opt out
    via `#![cfg_attr(test, allow(...))]` and `clippy.toml`
    (`allow-unwrap-in-tests`).
-3. **All reads go through a bounds-checked cursor** (`leveldb-core/src/bytes.rs`
+3. **All reads go through a bounds-checked cursor** (`core/src/bytes.rs`
    `Cursor`): every `take`/length-prefixed read is length-checked and
    `checked_add`-guarded before indexing, returning `Error::UnexpectedEof` rather
    than panicking; length-prefixed reads cap the claimed length at the bytes

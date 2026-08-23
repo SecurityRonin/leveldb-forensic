@@ -23,13 +23,13 @@ Preference** rule requires depending down onto our own crates.
 
 ## Decision
 
-1. **Three workspace members** (`Cargo.toml` `members = ["leveldb-core",
+1. **Three workspace members** (`Cargo.toml` `members = ["core",
    "leveldb-forensic", "leveldb4n6"]`):
    - `leveldb-core` — pure reader, `read_dir(path) -> Vec<Record>`; no application
      knowledge, no findings. Import path `leveldb_core` (`[lib] name =
      "leveldb_core"`).
    - `leveldb-forensic` — Chrome/Chromium storage decoder built on
-     `leveldb-core`'s `Record` (`leveldb-forensic/src/lib.rs`).
+     `leveldb-core`'s `Record` (`forensic/src/lib.rs`).
    - `leveldb4n6` — the read-only CLI binary (the `<x>4n6` convention), depending
      on both libraries and `clap`.
 2. **Dependency direction is one-way and downward**: `leveldb4n6` →

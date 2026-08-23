@@ -20,7 +20,7 @@ Two related correctness concerns, both governed by fleet standards:
 
 1. **Validate `leveldb-core` against `rusty-leveldb` as an independent oracle**
    (`leveldb-core`/`leveldb-forensic` `[dev-dependencies]` `rusty-leveldb = "4"`;
-   `leveldb-core/tests/oracle.rs`; commit `96828cd`; `docs/validation.md`).
+   `core/tests/oracle.rs`; commit `96828cd`; `docs/validation.md`).
    `rusty-leveldb` — a separate pure-Rust reimplementation of LevelDB, not our
    code — *writes* real `.ldb`/`.log` files with known overwrites and deletes; our
    reader reads them back and asserts (a) the live view matches `rusty-leveldb`'s
@@ -29,8 +29,8 @@ Two related correctness concerns, both governed by fleet standards:
    derivable from the construction, cross-checked by an independent writer); the
    stated gap is that `rusty-leveldb` is a Rust reimplementation, not Google's C++
    reference.
-2. **Three output formats, split by audience** (`leveldb4n6/src/render.rs`,
-   `Format` enum in `leveldb4n6/src/lib.rs`):
+2. **Three output formats, split by audience** (`cli/src/render.rs`,
+   `Format` enum in `cli/src/lib.rs`):
    - `text` — human view: field-labelled, control characters flattened so a
      record stays on one line.
    - `jsonl` — machine view: one JSON object per line, control chars escaped as

@@ -17,7 +17,7 @@ read without modification (the constitution's Secure-by-Design axiom and the
 ## Decision
 
 1. **Read files with plain `std::fs::read`** and never open a LevelDB database
-   handle. `leveldb-core::read_dir` (`leveldb-core/src/lib.rs`) lists the
+   handle. `leveldb-core::read_dir` (`core/src/lib.rs`) lists the
    directory, reads each `*.ldb`/`*.sst`/`*.log` file's bytes, and parses them in
    memory. The `LOCK` file is never acquired, so a live application's lock is
    never contended.

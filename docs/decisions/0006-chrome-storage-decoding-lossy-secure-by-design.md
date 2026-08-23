@@ -17,7 +17,7 @@ this format is `cclgroupltd/ccl_chromium_reader`
 ## Decision
 
 1. **Decode against the `ccl_chromium_reader` reference** (cited in the module
-   docs of `leveldb-forensic/src/{localstorage,sessionstorage,value}.rs`):
+   docs of `forensic/src/{localstorage,sessionstorage,value}.rs`):
    - **Values** (`value.rs`): type prefix `0x00` = UTF-16-LE, `0x01` = Latin-1
      (`iso-8859-1`); any other prefix is malformed.
    - **Local Storage** (`localstorage.rs`): `META:` + storage_key → protobuf

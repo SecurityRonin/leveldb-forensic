@@ -23,7 +23,7 @@ upstream reader whose happy path we could reuse without losing the evidence.
 
 **Walk the on-disk LevelDB structures directly**, never a merged database view:
 
-1. **SSTable `.ldb`** (`leveldb-core/src/sstable.rs`): read the fixed 48-byte
+1. **SSTable `.ldb`** (`core/src/sstable.rs`): read the fixed 48-byte
    Footer (metaindex + index `BlockHandle` ‖ zero-pad to 40 ‖ 8-byte magic
    `0xdb4775248b80fb57` little-endian), follow the index block to each data
    block, and decode the prefix-compressed entries. Each internal key's trailing
@@ -31,7 +31,7 @@ upstream reader whose happy path we could reuse without losing the evidence.
    so every record surfaces with its sequence number and whether it is a
    tombstone. Block trailers carry a 1-byte compression type (0 none / 1 Snappy)
    and a masked crc32c (u32 LE), both honoured.
-2. **WAL `.log`** (`leveldb-core/src/log.rs`): read the 32 KiB blocks →
+2. **WAL `.log`** (`core/src/log.rs`): read the 32 KiB blocks →
    7-byte-headered physical records (masked crc32c ‖ u16 LE length ‖ type) →
    reassemble FULL/FIRST/MIDDLE/LAST fragments into a `WriteBatch` (seq u64 LE ‖
    count u32 LE, then `count` ops); op `i` gets sequence `seq + i`. Every `Put`
