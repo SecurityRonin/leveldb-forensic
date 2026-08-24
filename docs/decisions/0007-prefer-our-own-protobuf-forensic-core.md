@@ -20,7 +20,7 @@ are building) our own equivalent, migrate to ours — proactively."
 bespoke hand-rolled parser. Commit `8f53be6`
 ("refactor(localstorage): decode `META:` protobuf via protobuf-forensic-core")
 replaced the inline decode with `protobuf_forensic_core::FieldValue` extraction
-(`leveldb-forensic/src/localstorage.rs`); the dependency is declared in
+(`forensic/src/localstorage.rs`); the dependency is declared in
 `[workspace.dependencies]` as `protobuf-forensic-core = "0.1"` (the published
 registry version, not a path dep).
 
